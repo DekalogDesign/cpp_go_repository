@@ -98,11 +98,108 @@ struct Position
     int x;
     int y;
 };
-//Group Liberty Counter Algorithm
+//libertiesinGroup Counter Algorithm
+
+    int countLibertiesInGroup(char board[9][9], int startX, int startY, char colour)
+    {
+        bool visited[9][9];
+        bool libertyVisited[9][9];
+
+        for (int row = 0; row < 9; row++)
+        {
+            for (int col = 0; col < 9; col++)
+            {
+                visited[row][col] = false;
+                libertyVisited[row][col] = false;
+            }
+        }
+
+        Position toCheck[81];
+        int toCheckCount = 0;
+        int currentStone = 0;
+        int libertiesinGroup = 0;
+
+        toCheck[toCheckCount] = {startX, startY};
+        toCheckCount++;    
+
+        while (currentStone < toCheckCount)
+        {
+            Position Stone = toCheck[currentStone];
+            currentStone++;
+
+            int x = Stone.x;
+            int y = Stone.y;
+            
+            if (visited[y][x])
+            {
+                continue;
+            }
+            visited[y][x] = true;
+
+        //Above Liberty
+            if (y - 1 >= 0 && board[y - 1][x] == '.' && !libertyVisited[y - 1][x])
+            {
+                libertiesinGroup++;
+                libertyVisited[y - 1][x] = true;
+                
+            }
+
+        //Below LIberty
+            if (y + 1 < 9 && board[y + 1][x] == '.' && !libertyVisited[y + 1][x])
+            {
+                libertiesinGroup++;
+                libertyVisited[y + 1][x] = true;
+            }
+
+        //Left Liberty
+            if (x - 1 >= 0 && board[y][x - 1] == '.' && !libertyVisited[y][x - 1])
+            {
+                libertiesinGroup++;
+                libertyVisited[y][x - 1] = true;
+            }
+
+        //Right Liberty
+            if (x + 1 < 9 && board[y][x + 1] == '.' && !libertyVisited[y][x + 1])
+            {
+                libertiesinGroup++;
+                libertyVisited[y][x + 1] = true;
+            }
+            
+        //Above Same Colour Stone
+            if (y - 1 >= 0 && board[y - 1][x] == colour && !visited[y - 1][x])
+            {
+                toCheck[toCheckCount] = {x, y - 1};
+                toCheckCount++;
+            }
+
+        //Below Same Colour Stone
+            if (y + 1 < 9 && board[y + 1][x] == colour && !visited[y + 1][x])
+            {
+                toCheck[toCheckCount] = {x, y + 1};
+                toCheckCount++;
+            }
+
+        //Left Same Colour Stone
+            if (x - 1 >= 0 && board[y][x - 1] == colour && !visited[y][x - 1])
+            {
+                toCheck[toCheckCount] = {x - 1, y};
+                toCheckCount++;
+            }
+
+        //Right
+            if (x + 1 < 9 && board[y][x + 1] == colour && !visited[y][x + 1])
+            {
+                toCheck[toCheckCount] = {x + 1, y};
+                toCheckCount++;
+            }
+
+        }
+        return libertiesinGroup;
+    }
 
 
 
-//GroupSize function to count the number of stones in a group
+//GroupSize Counter Algorithm
     int countGroupSize(char board[9][9], int startX, int startY, char colour)   
     {
         bool visited[9][9];
@@ -114,7 +211,7 @@ struct Position
                 visited[row][col] = false;
             }
         }
-    }
+    
 
         Position toCheck[81];
         int toCheckCount = 0;
@@ -241,7 +338,11 @@ int connectedStones = countConnectedStones(board, boardX, boardY, currentPlayer)
     std::cout << "Connected Stones Found: " << connectedStones << std::endl;
 
 int liberties = countLiberties(board, boardX, boardY);
-    std::cout << "Liberties found: " << liberties << std::endl;
+    std::cout << "Liberties Found: " << liberties << std::endl;
+
+int libertiesinGroup = countLibertiesInGroup(board, boardX, boardY, currentPlayer);
+    std::cout << "Group Liberties: " << libertiesinGroup << std::endl;
+
 
 printBoard(board);
 
