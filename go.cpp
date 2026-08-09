@@ -29,7 +29,6 @@
     }
     }
 
-
     //check for liberties
     int countLiberties(char board[9][9], int boardX, int boardY)
     {
@@ -329,10 +328,73 @@ while (true)
         int boardY = y -1;
 
 
+  //Capture Detection =============================
+         //Opponent Detector
+
+    char opponent;
+        
+        if (currentPlayer == 'W') 
+        {
+            opponent = 'B';
+        }
+        else
+        {
+            opponent = 'W';
+        }
+
+        //New code goes here
+    if (boardY - 1 >= 0 && board[boardY - 1][boardX] == opponent)
+        {
+            int opponentLiberties = countLibertiesInGroup (board, boardX, boardY - 1, opponent);
+            
+                std::cout << "Opponent Group Liberties Above: " << opponentLiberties << std::endl;
+                          
+            if (opponentLiberties == 0)
+            {
+                std::cout << "Capture Detected Above" << std::endl;
+            }
+        }
+    if (boardY + 1 < 9 && board[boardY + 1][boardX] == opponent)
+        {
+            int opponentLiberties = countLibertiesInGroup (board, boardX, boardY + 1, opponent);
+            
+            std::cout << "Opponent Group Liberties Below: " << opponentLiberties << std::endl;
+
+            if (opponentLiberties == 0)
+            {
+                std::cout << "Caputure Detected Below" << std::endl;
+            }
+        }
+    
+    if (boardX - 1 >= 0 && board[boardY][boardX - 1] == opponent)
+        {
+            int opponentLiberties = countLibertiesInGroup (board, boardX - 1, boardY, opponent);
+
+            std::cout << "Opponent Group Liberties Left: " << opponentLiberties << std::endl;
+
+            if (opponentLiberties == 0)
+            {
+                std::cout << "Capture Detected Left" << std::endl;
+            }
+
+    if (boardX + 1 < 9 && board[boardY][boardX +  1] == opponent)
+        {
+            int opponentLiberties = countLibertiesInGroup (board, boardX + 1, boardY, opponent);
+
+            std::cout << "Opponent Group Liberties Right: " << opponentLiberties << std::endl;
+
+            if (opponentLiberties == 0)
+            {
+                std::cout << "Capture Detected Right" << std::endl;
+            }
+        }
+        }
+
+
+//debug code continues here
+ 
 int groupSize = countGroupSize(board, boardX, boardY, currentPlayer);
     std::cout << "Group size " << groupSize << std::endl;
-
-std::cout << isOnBoard(boardX, boardY) << std::endl;
     
 int connectedStones = countConnectedStones(board, boardX, boardY, currentPlayer);
     std::cout << "Connected Stones Found: " << connectedStones << std::endl;
