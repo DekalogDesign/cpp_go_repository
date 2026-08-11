@@ -268,9 +268,75 @@ struct Position
         return groupSize;
     }
 
+//removeGroup
 
+void removeGroup(char board[9][9], int startX, int startY, char colour)
+    {
+    bool visited[9][9];
+    for (int row = 0; row < 9; row++)
+        {
+            for (int col = 0; col < 9; col++)
+            {
+                visited[row][col] = false;
+            }
+        }
+         Position toCheck[81];
+        int toCheckCount = 0;
+        int currentStone = 0;
+        
 
+        toCheck[toCheckCount] = {startX, startY};
+        toCheckCount++;
 
+    
+        while (currentStone < toCheckCount)
+        {
+            Position Stone =toCheck [currentStone];
+            currentStone++;
+
+            int x = Stone.x;
+            int y = Stone.y;
+
+            if (visited[y][x])
+            {
+                continue;
+            }
+            visited[y][x] = true;
+            board[y][x] = '.';
+            
+
+            //Above
+            if (y - 1 >= 0 && board[y - 1][x] == colour && !visited[y - 1][x])
+            {
+                toCheck[toCheckCount] = {x, y - 1};
+                toCheckCount++;
+            }
+
+            //Below
+            if (y + 1 < 9 && board[y + 1][x] == colour && !visited[y + 1][x])
+            {
+                toCheck[toCheckCount] = {x, y + 1};
+                toCheckCount++;
+            }
+
+            //Left
+            if (x - 1 >= 0 && board[y][x - 1] == colour && !visited[y][x - 1])
+            {
+                toCheck[toCheckCount] = {x - 1, y};
+                toCheckCount++;
+            }
+
+            //Right
+            if (x + 1 < 9 && board[y][x + 1] == colour && !visited[y][x + 1])
+            {
+                toCheck[toCheckCount] = {x + 1, y};
+                toCheckCount++;
+            }
+
+        }
+
+    
+    }
     
 int main ()
 {
@@ -342,7 +408,6 @@ while (true)
             opponent = 'W';
         }
 
-        //New code goes here
     if (boardY - 1 >= 0 && board[boardY - 1][boardX] == opponent)
         {
             int opponentLiberties = countLibertiesInGroup (board, boardX, boardY - 1, opponent);
@@ -352,6 +417,8 @@ while (true)
             if (opponentLiberties == 0)
             {
                 std::cout << "Capture Detected Above" << std::endl;
+
+                removeGroup(board, boardX, boardY - 1, opponent);
             }
         }
     if (boardY + 1 < 9 && board[boardY + 1][boardX] == opponent)
@@ -363,6 +430,9 @@ while (true)
             if (opponentLiberties == 0)
             {
                 std::cout << "Caputure Detected Below" << std::endl;
+
+                removeGroup(board, boardX, boardY + 1, opponent);
+
             }
         }
     
@@ -375,6 +445,8 @@ while (true)
             if (opponentLiberties == 0)
             {
                 std::cout << "Capture Detected Left" << std::endl;
+
+                removeGroup(board, boardX - 1, boardY, opponent);
             }
 
     if (boardX + 1 < 9 && board[boardY][boardX +  1] == opponent)
@@ -386,6 +458,8 @@ while (true)
             if (opponentLiberties == 0)
             {
                 std::cout << "Capture Detected Right" << std::endl;
+            
+                removeGroup(board, boardX + 1, boardY, opponent);
             }
         }
         }
