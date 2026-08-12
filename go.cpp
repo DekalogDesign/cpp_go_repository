@@ -464,8 +464,22 @@ while (true)
         }
         }
 
+    
+    
+    
+        int currentPlayerLiberties = countLibertiesInGroup(board, boardX, boardY, currentPlayer);
+            
+        if (currentPlayerLiberties == 0)
+        {
+            board[boardY][boardX] = '.';
+            std::cout << "Illegal Move Detected - Try Again" << std::endl;
+            continue;
+        }
 
-//debug code continues here
+
+
+
+        //debug code continues here
  
 int groupSize = countGroupSize(board, boardX, boardY, currentPlayer);
     std::cout << "Group size " << groupSize << std::endl;
